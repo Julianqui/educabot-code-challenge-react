@@ -25,16 +25,14 @@ export const useEnrollments = () => {
     const normalizedQuery = searchQuery.trim().toLowerCase()
 
     return enrollments.filter((enrollment) => {
-      // Filtro por estado (si no es 'all')
+      
       const matchesStatus = statusFilter === 'all' || enrollment.status === statusFilter
 
-      // Filtro por texto (si no está vacío)
       const matchesSearch =
         normalizedQuery === '' ||
         enrollment.student_name.toLowerCase().includes(normalizedQuery) ||
         enrollment.email.toLowerCase().includes(normalizedQuery)
 
-      // Ambos filtros deben cumplirse (AND)
       return matchesStatus && matchesSearch
     })
   }, [statusFilter, searchQuery, enrollments])
