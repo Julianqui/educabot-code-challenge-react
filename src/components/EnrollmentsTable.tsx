@@ -10,14 +10,17 @@ import {
   TableRow,
   Typography,
 } from '@mui/material'
-import type { Enrollment } from '../hooks/useEnrollments'
+import type { ChipProps } from '@mui/material'
+import type { Enrollment, EnrollmentStatus } from '../types/enrollment'
 
 interface EnrollmentsTableProps {
   enrollments: Enrollment[]
   onConfirm: (id: string) => void
 }
 
-const getStatusColor = (status: string) => {
+type ChipColor = ChipProps['color']
+
+const getStatusColor = (status: EnrollmentStatus): ChipColor => {
   switch (status) {
     case 'confirmed':
       return 'success'
@@ -62,7 +65,7 @@ export const EnrollmentsTable = ({ enrollments, onConfirm }: EnrollmentsTablePro
               <TableCell>
                 <Chip
                   label={enrollment.status}
-                  color={getStatusColor(enrollment.status) as any}
+                  color={getStatusColor(enrollment.status)}
                   size="small"
                 />
               </TableCell>
@@ -85,4 +88,3 @@ export const EnrollmentsTable = ({ enrollments, onConfirm }: EnrollmentsTablePro
     </TableContainer>
   )
 }
-

@@ -1,7 +1,14 @@
 import { useState } from "react"
 
-export const useSessions = () => {
-    const [sessions, setSessions] = useState<any[]>([])
+export interface Session {
+  id: string
+  name: string
+  startTime: Date
+  endTime: Date
+}
 
-    return { sessions, setSessions }
+export const useSessions = () => {
+  const [sessions, setSessions] = useState<Session[]>([])
+
+  return { sessions, setSessions }
 }

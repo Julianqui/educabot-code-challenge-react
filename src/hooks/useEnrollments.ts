@@ -1,26 +1,20 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { fetchEnrollments } from '../api/enrollments'
+import type { Enrollment, EnrollmentStatus } from '../types/enrollment'
 
-export interface Enrollment {
-  id: string
-  student_name: string
-  email: string
-  workshop: string
-  status: 'pending' | 'confirmed' | 'cancelled'
-  created_at: Date
-}
+export type { Enrollment, EnrollmentStatus }
 
 export const useEnrollments = () => {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<Error | null>(null)
-  const [statusFilter, setStatusFilter] = useState<string>('all')
+  const [statusFilter, setStatusFilter] = useState<EnrollmentStatus | 'all'>('all')
 
   useEffect(() => {
     setLoading(true)
     fetchEnrollments()
       .then((data) => setEnrollments(data))
-      .catch((err) => setError(err))
+      .catch((err: Error) => setError(err))
       .finally(() => setLoading(false))
   }, [])
 
@@ -55,4 +49,3 @@ export const useEnrollments = () => {
     confirmEnrollment,
   }
 }
-
