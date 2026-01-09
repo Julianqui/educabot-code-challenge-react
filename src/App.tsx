@@ -38,7 +38,7 @@ function App() {
     }
 
     setFilteredEnrollments(result)
-  }, [statusFilter])
+  }, [statusFilter, enrollments])
 
   useEffect(() => {
     setLoading(true)
@@ -53,11 +53,13 @@ function App() {
   }
 
   const confirmEnrollment = (id: string) => {
-    const index = enrollments.findIndex((e: any) => e.id === id)
-    if (index === -1) return
-
-    enrollments[index].status = 'confirmed'
-    setEnrollments(enrollments)
+    setEnrollments(prevEnrollments => 
+      prevEnrollments.map((enrollment: any) =>
+        enrollment.id === id
+          ? { ...enrollment, status: 'confirmed' }
+          : enrollment
+      )
+    )
   }
 
   if (loading) return (
