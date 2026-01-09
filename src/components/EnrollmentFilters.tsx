@@ -1,40 +1,55 @@
 import React from "react"
-import { FormControl, InputLabel, Select, MenuItem, Box } from "@mui/material"
+import { FormControl, InputLabel, Select, MenuItem, Box, TextField, Stack } from "@mui/material"
 import type { SelectChangeEvent } from "@mui/material"
-import type { EnrollmentStatus } from "../types/enrollment"
-
-type StatusFilter = EnrollmentStatus | 'all'
+import type { StatusFilter } from "../hooks/useEnrollments"
 
 interface EnrollmentFiltersProps {
-  currentFilter: StatusFilter
-  onFilterChange: (filter: StatusFilter) => void
+  statusFilter: StatusFilter
+  onStatusFilterChange: (filter: StatusFilter) => void
+  searchQuery: string
+  onSearchQueryChange: (query: string) => void
 }
 
 export const EnrollmentFilters: React.FC<EnrollmentFiltersProps> = ({
-  currentFilter,
-  onFilterChange,
+  statusFilter,
+  onStatusFilterChange,
+  searchQuery,
+  onSearchQueryChange,
 }) => {
-  const handleChange = (event: SelectChangeEvent<StatusFilter>) => {
-    onFilterChange(event.target.value as StatusFilter)
+  const handleStatusChange = (event: SelectChangeEvent<StatusFilter>) => {
+    onStatusFilterChange(event.target.value as StatusFilter)
+  }
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    onSearchQueryChange(event.target.value)
   }
 
   return (
-    <Box sx={{ minWidth: 120 }}>
-      <FormControl fullWidth>
-        <InputLabel id="status-filter-label">Filter by Status</InputLabel>
-        <Select<StatusFilter>
-          labelId="status-filter-label"
-          id="status-filter"
-          value={currentFilter}
-          label="Filter by Status"
-          onChange={handleChange}
-        >
-          <MenuItem value="all">All</MenuItem>
-          <MenuItem value="pending">Pending</MenuItem>
-          <MenuItem value="confirmed">Confirmed</MenuItem>
-          <MenuItem value="cancelled">Cancelled</MenuItem>
-        </Select>
-      </FormControl>
-    </Box>
+    <Stack direction="row" spacing={2} alignItems="center">
+      <TextField
+        size="small"
+        placeholder="Buscar por nombre o email"
+        value={searchQuery}
+        onChange={handleSearchChange}
+        sx={{ minWidth: 220 }}
+      />
+      <Box sx={{ minWidth: 150 }}>
+        <FormControl fullWidth size="small">
+          <InputLabel id="status-filter-label">Estado</InputLabel>
+          <Select<StatusFilter>
+            labelId="status-filter-label"
+            id="status-filter"
+            value={statusFilter}
+            label="Estado"
+            onChange={handleStatusChange}
+          >
+            <MenuItem value="all">Todos</MenuItem>
+            <MenuItem value="pending">Pendiente</MenuItem>
+            <MenuItem value="confirmed">Confirmado</MenuItem>
+            <MenuItem value="cancelled">Cancelado</MenuItem>
+          </Select>
+        </FormControl>
+      </Box>
+    </Stack>
   )
 }

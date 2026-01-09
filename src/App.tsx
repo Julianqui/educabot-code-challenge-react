@@ -21,6 +21,8 @@ function App() {
     error,
     statusFilter,
     setStatusFilter,
+    searchQuery,
+    setSearchQuery,
     addEnrollment,
     confirmEnrollment,
   } = useEnrollments()
@@ -55,11 +57,13 @@ function App() {
             <Card>
               <CardContent>
                 <Stack spacing={2}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
                     <Typography variant="h6">Enrollments List</Typography>
                     <EnrollmentFilters
-                      currentFilter={statusFilter}
-                      onFilterChange={setStatusFilter}
+                      statusFilter={statusFilter}
+                      onStatusFilterChange={setStatusFilter}
+                      searchQuery={searchQuery}
+                      onSearchQueryChange={setSearchQuery}
                     />
                   </Box>
                   <EnrollmentsTable
